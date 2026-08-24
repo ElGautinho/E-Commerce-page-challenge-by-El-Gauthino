@@ -1,12 +1,11 @@
 # Frontend Mentor - E-commerce product page solution
 
-This is a solution to the [E-commerce product page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/ecommerce-product-page-UPsZ9MJp6). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
+This is a solution to the [E-commerce product page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/ecommerce-product-page-UPsZ9MJp6). The goal was to build a responsive product page with a gallery, product details, quantity selector, and cart behavior that matches the provided design.
 
 ## Table of contents
 
 - [Overview](#overview)
   - [The challenge](#the-challenge)
-  - [Screenshot](#screenshot)
   - [Links](#links)
 - [My process](#my-process)
   - [Built with](#built-with)
@@ -17,110 +16,93 @@ This is a solution to the [E-commerce product page challenge on Frontend Mentor]
 - [Author](#author)
 - [Acknowledgments](#acknowledgments)
 
-**Note: Delete this note and update the table of contents based on what sections you keep.**
-
 ## Overview
+
+https://elgautinho.github.io/E-Commerce-page-challenge-by-El-Gauthino/
+
 
 ### The challenge
 
-Users should be able to:
+The project recreates an e-commerce product landing page for a sneaker brand. The page includes:
 
-- View the optimal layout for the site depending on their device's screen size
-- See hover states for all interactive elements on the page
-- Open a lightbox gallery by clicking on the large product image
-- Switch the large product image by clicking on the small thumbnail images
-- Add items to the cart
-- View the cart and remove items from it
-
-### Screenshot
-
-![](./screenshot.jpg)
-
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
-
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it. 
-
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
-
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
+- A responsive layout for desktop and mobile screens
+- A product image gallery with thumbnail switching
+- A quantity selector for choosing the number of products
+- An add-to-cart button that updates the cart state
+- A cart dropdown showing the selected items and total price
+- A delete function and checkout confirmation message
+- A mobile navigation menu with overlay behavior
+- Keyboard support for interactive controls
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Repository: This project is available in the local workspace and can be opened directly in the browser.
+- Live site: Open the project locally by launching the HTML file in a browser, or serve the folder with a simple local web server.
 
 ## My process
+
+I built the page using plain HTML, CSS, and JavaScript to match the challenge design while keeping the behavior interactive and accessible.
+
+The main tasks were:
+
+1. Structuring the product page with semantic HTML for the header, navigation, gallery, pricing section, and cart UI.
+2. Styling the layout to match the provided design using CSS for spacing, colors, responsiveness, and hover states.
+3. Implementing JavaScript interactions for thumbnail switching, quantity management, cart updates, and mobile navigation.
+4. Making sure the key user actions worked cleanly: adding items, deleting them, toggling the cart, and confirming checkout.
 
 ### Built with
 
 - Semantic HTML5 markup
 - CSS custom properties
-- Flexbox
-- CSS Grid
-- Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
-
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
+- Flexbox and responsive layout techniques
+- JavaScript DOM manipulation
+- Mobile-first styling approach
+- Google Fonts
 
 ### What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+This challenge helped me better understand how to connect UI design with interactive behavior in vanilla JavaScript.
 
-To see how you can add code snippets, see below:
+One of the key lessons was managing the cart state so the total quantity and price always stayed in sync with user actions. I also improved my understanding of accessibility by adding keyboard support for clickable elements and by creating a clear interaction flow for the cart and mobile menu.
 
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
-```css
-.proud-of-this-css {
-  color: papayawhip;
-}
-```
 ```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
+const quantityDisplay = document.getElementById("quantityDisplay");
+
+function updateQuantity(newValue) {
+  quantity = Math.max(0, newValue);
+  quantityDisplay.textContent = quantity;
 }
 ```
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
-
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+This small pattern reinforced the importance of state updates and keeping the DOM in sync with the actual application data.
 
 ### Continued development
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
+In future versions, I would like to:
 
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+- Add localStorage so the cart persists after a page refresh
+- Implement a full lightbox gallery modal for the product images
+- Improve animation and micro-interactions for the cart and menu
+- Rewrite the functionality in a framework like React for better component structure
+- Enhance the project with stronger form validation and accessibility testing
 
 ### Useful resources
 
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
-
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
+- [Frontend Mentor Challenge Page](https://www.frontendmentor.io/challenges/ecommerce-product-page-UPsZ9MJp6)
+- [MDN Web Docs - JavaScript Event Handling](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+- [MDN Web Docs - Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)
+- [Google Fonts](https://fonts.google.com/)
 
 ### AI Collaboration
 
-Describe how you used AI tools (if any) during this project. This helps demonstrate your ability to work effectively with AI assistants.
-
-- What tools did you use (e.g., ChatGPT, Claude, GitHub Copilot)?
-- How did you use them (e.g., debugging, generating boilerplate, brainstorming solutions)?
-- What worked well? What didn't?
-
-**Note: Delete this note and the content above if you didn't use AI, or replace with your own experience.**
+This project was completed without using external AI tools during the implementation. The code, layout, and interactions were built directly in the project files through standard HTML, CSS, and JavaScript work.
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
-
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
+- Name: Gauthier
+- GitHub: [El Gauthino ](https://github.com/ElGautinho)
+- Frontend Mentor: Completed as a personal challenge solution
 
 ## Acknowledgments
 
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+This project was completed as part of the Frontend Mentor e-commerce product page challenge. Thanks to the challenge design and the platform for providing a practical project to improve front-end development skills and UI interaction patterns.
